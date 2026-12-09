@@ -20,3 +20,12 @@ List of devices attached
 
 La lista anterior se obtuvo en Windows tras el fallo de inicio del daemon
 dentro del sandbox. No había un dispositivo conectado en esa comprobación.
+
+adb mdns services
+Se detectó un anuncio local _adb._tcp. La lista de dispositivos seguía vacía.
+La dirección se conserva en el registro local.
+
+adb connect y adb get-state
+La conexión al endpoint anunciado se estableció y el estado fue device.
+El informe de identidad corresponde a una compilación distinta de la
+captura anterior del Hotline. Se abrió scrcpy con --no-control --no-audio.

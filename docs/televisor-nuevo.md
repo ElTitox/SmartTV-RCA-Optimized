@@ -2,9 +2,16 @@
 
 ## Estado inicial
 
-El 9 de diciembre de 2026 se verificaron ADB, scrcpy y las herramientas del SDK en la laptop Windows. Se abrió un CMD de supervisión y la lista de ADB estaba vacía en la primera comprobación. La identidad, compilación y funciones físicas del televisor nuevo siguen pendientes de la primera captura. [Evidencia del entorno](evidencia/2026-12-09/entorno.txt).
+El 9 de diciembre de 2026 se verificaron ADB, scrcpy y las herramientas del SDK en la laptop Windows. Se detectó el endpoint por mDNS, se estableció la conexión y se ejecutó la auditoría desde CMD con permisos `shell`. Se abrió scrcpy en modo de visualización. La marca comercial y la validación con el mando y el panel físico quedan pendientes. [Evidencia del entorno](evidencia/2026-12-09/entorno.txt).
 
-La investigación anterior del Hotline está disponible en los archivos locales. Allí se verificaron Whale como HOME, una GPU Mali-G31 y EAirPlay deshabilitado para el usuario 0. Estos datos sirven para orientar las consultas en el equipo nuevo. La comparación empezará por el componente HOME y la huella del firmware. [Referencias históricas](evidencia/2026-12-09/referencia-hotline.txt).
+En la investigación anterior del Hotline se verificaron Whale como HOME, una GPU Mali-G31 y EAirPlay deshabilitado para el usuario 0. [Referencias históricas](evidencia/2026-12-09/referencia-hotline.txt).
+
+## Primera captura
+
+- El fabricante reportado es `Q010` y el modelo es `SmartTV`. Android 11 (API 30), plataforma Realtek `rtd2851a`, Mali-G31, ARMv7 y 1 GiB de RAM reportada. `wm` informa 1280 × 720 y 213 dpi. La compilación es `RTK2843R`. El Hotline anterior usaba `RTK2853R` y reportaba cerca de 1,5 GiB. [Lecturas ADB](evidencia/2026-12-09/televisor-adb.txt).
+- HOME resuelve a Whale 1.0.22. Su APK instalado coincide con el APK archivado del Hotline por SHA-256. Whale comparte `android.uid.system` y Android presenta TV Settings como segundo candidato HOME. Este punto de partida permite reutilizar el análisis estático de Whale. [HOME y verificación del APK](evidencia/2026-12-09/televisor-adb.txt).
+- ADB enumeró 80 paquetes de sistema y 7 de terceros. El framework de TV registra tres entradas HDMI, una AV, una ATV y dos DTV. Queda por mapear los conectores físicos y comprobar qué entradas puede abrir una app común. [Inventario y entradas](evidencia/2026-12-09/televisor-adb.txt).
+- EAirPlay 8.4.15 aparecía habilitado por defecto y con un proceso activo. Su muestra registró 8 701 KiB de PSS y 5 062 KiB de swap proporcional. Si se confirma que AirPlay es prescindible, se puede medir como primer candidato de debloat y recuperar su estado con `pm default-state --user 0 com.ecloud.eairplay`. El ahorro real se determinará mediante varias mediciones y comprobaciones de recepción y del resto de funciones del TV. [Estado y medición](evidencia/2026-12-09/televisor-adb.txt).
 
 ## Pruebas iniciales
 

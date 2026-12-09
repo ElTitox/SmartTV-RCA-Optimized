@@ -1,0 +1,58 @@
+Primera auditoría ADB | 2026-12-09 01:06 | hora de Panamá
+Consultas ejecutadas desde CMD con el serial explícito del endpoint conectado.
+
+Identidad y pantalla
+id: uid=2000(shell) context=u:r:shell:s0
+am get-current-user: 0
+ro.product.manufacturer = Q010
+ro.product.brand = SmartTV
+ro.product.model = SmartTV
+ro.product.board = Ateko
+ro.board.platform = rtd2851a
+ro.hardware = rtd2851a
+ro.build.fingerprint = SmartTV/Ateko/SmartTV:11/RTK2843R/eng.liufuj.20230904.235657:userdebug/release-keys
+ro.build.version.release = 11
+ro.build.version.sdk = 30
+ro.build.version.security_patch = 2020-09-05
+ro.product.cpu.abilist = armeabi-v7a,armeabi
+ro.build.type = userdebug
+ro.boot.verifiedbootstate = green
+uname -r: 4.14.187
+getenforce: Enforcing
+wm size: Physical size: 1280x720
+wm density: Physical density: 213
+SurfaceFlinger: GLES: ARM, Mali-G31, OpenGL ES 3.2
+
+HOME y paquetes del usuario 0
+cmd package resolve-activity con MAIN y HOME:
+com.zeasn.whale.saas/com.zeasn.whale.open.launcher.technical.ui.WelComeActivity
+Segundo candidato: com.android.tv.settings/.system.FallbackHome
+Actividades LEANBACK_LAUNCHER: 15. Actividades LAUNCHER: 18.
+Paquetes de sistema (-s): 80. Paquetes de terceros (-3): 7.
+Listado de paquetes deshabilitados (-d): vacío.
+
+Whale (dumpsys package com.zeasn.whale.saas)
+versionName=1.0.22, versionCode=1002200, sharedUser=android.uid.system/1000
+SHA-256 de /system/app/RCA_Launcher/RCA_Launcher.apk:
+3e65efc7772fd993a84b2f984a8f25cdd6d257f4ae5c77c1d55af6f96dac659b
+Coincide con Get-FileHash del RCA_Launcher.apk archivado del Hotline.
+
+Entradas (dumpsys tv_input)
+HDMI interno 0 = 151519232
+HDMI interno 1 = 151519488
+HDMI interno 2 = 151519744
+AV = 50593792
+ATV = 33619968
+DTV = 33685504 y 33685505
+La numeración interna queda pendiente de comprobar contra los conectores.
+
+Muestra inicial de rendimiento
+Uptime: 23903.19 s. MemTotal: 1048576 KiB. MemAvailable: 388680 KiB.
+Whale TOTAL PSS: 79108 KiB. TOTAL SWAP PSS: 26298 KiB.
+Whale gfxinfo acumulado: 50 frames, 6 lentos (12 %), P95 de 250 ms.
+Se requiere una secuencia repetible con ventanas nuevas para comparar fluidez.
+
+AirPlay (dumpsys package, pidof y dumpsys meminfo com.ecloud.eairplay)
+versionName=8.4.15, usuario 0: instalado, enabled=0 (estado por defecto).
+Proceso presente. TOTAL PSS: 8701 KiB. TOTAL SWAP PSS: 5062 KiB.
+El efecto de deshabilitar el paquete queda pendiente de una prueba controlada.
