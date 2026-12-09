@@ -1,0 +1,31 @@
+Ensayo de EAirPlay con reinicios | 2026-12-09 | hora de Panamá
+RTK2843R, Android 11, usuario 0. ADB con permisos shell.
+
+Método
+Se reinició en el estado inicial (A), en el estado deshabilitado (B)
+y después de restaurar el estado original (A2). Se verificaron el cambio
+de arranque, la huella del firmware y sys.boot_completed=1. Se volvió a
+Home y las ventanas comenzaron aproximadamente a los 90 s de actividad.
+
+Primer intento, de 01:19 a 01:24
+A: uptime inicial 90.99 s. MemAvailable (KiB):
+403940, 403604, 403196, 405388, 405028. Mediana: 403940 KiB.
+Tras deshabilitar el paquete y reiniciar, B no cumplió la comprobación
+del estado deshabilitado. Se restauró enabled=0 y se reinició.
+
+Segundo intento, de 01:25 a 01:31
+A: uptime inicial 90.90 s. MemAvailable (KiB):
+401132, 396824, 396164, 395624, 395508. Mediana: 396164 KiB.
+B: pm disable-user confirmó enabled=3 antes de reiniciar.
+Tras el reinicio, uptime de 90.45 s: enabled=0 y proceso activo.
+Se descartó esa ventana como medición con EAirPlay deshabilitado.
+A2: pm default-state confirmó enabled=0. Tras el reinicio se verificaron
+el mismo estado y el proceso activo. Uptime inicial 90.74 s.
+MemAvailable (KiB): 398268, 397216, 398144, 398072, 397380.
+Mediana: 398072 KiB. Mediana de PSS de EAirPlay: 13618 KiB.
+
+Resultado
+En esta compilación y en las condiciones probadas, la deshabilitación
+por usuario de EAirPlay no sobrevivió al reinicio. Las ventanas válidas
+son referencias con EAirPlay habilitado. El ensayo no permite estimar
+una mejora de rendimiento persistente al deshabilitar este paquete.

@@ -22,10 +22,10 @@ Los informes completos quedan en la laptop. La bitácora enlaza la evidencia en 
 Con autorización para pausar AirPlay y el televisor conectado, ejecuta desde CMD:
 
 ```bat
-powershell.exe -NoProfile -File ".\scripts\Medir-EAirPlay.ps1" -Serial "SERIAL"
+powershell.exe -NoProfile -File ".\scripts\Medir-EAirPlay.ps1" -Serial "SERIAL" -Reiniciar
 ```
 
-El ensayo toma cinco muestras con EAirPlay activo, cinco tras deshabilitarlo y cinco tras volver al estado por defecto. Mantén la misma pantalla durante la medición. Si se interrumpe la restauración, recupera el enlace ADB y ejecuta `adb -s SERIAL shell pm default-state --user 0 com.ecloud.eairplay`. Comprueba `enabled=0` en `adb -s SERIAL shell dumpsys package com.ecloud.eairplay`.
+El ensayo reinicia el TV en cada estado, confirma el nuevo arranque por ADB y toma cinco muestras a partir de unos 90 segundos de actividad. Mantén la pantalla de inicio durante la medición. Si se interrumpe la restauración, recupera el enlace ADB y ejecuta `adb -s SERIAL shell pm default-state --user 0 com.ecloud.eairplay`. Comprueba `enabled=0` en `adb -s SERIAL shell dumpsys package com.ecloud.eairplay`.
 
 En la compilación probada, el proceso siguió ausente tras restaurar el ajuste. Si `adb -s SERIAL shell pidof com.ecloud.eairplay` devuelve vacío al terminar, inicia el servicio y verifica el proceso y el servicio activo.
 
