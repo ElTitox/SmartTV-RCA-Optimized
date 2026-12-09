@@ -16,3 +16,21 @@ powershell.exe -NoProfile -File ".\scripts\Auditar-Tv.ps1" -Serial "SERIAL"
 El script crea `auditoria-tv-AAAAMMDD-HHMMSS.txt` en la carpeta actual. Recoge la identidad del firmware, el usuario activo, el launcher HOME, el inventario y una muestra inicial de rendimiento. Cada consulta usa `adb -s` con el identificador explícito. La auditoría usa los permisos actuales de ADB y deja intactos los paquetes, el HOME y los ajustes.
 
 Los informes completos quedan en la laptop. La bitácora enlaza la evidencia en TXT que se publica en `docs/evidencia/`, con los datos necesarios para reproducir cada hallazgo y sin direcciones, identificadores de depuración ni registros personales.
+
+## Ensayo de memoria de EAirPlay
+
+Con autorización para pausar AirPlay y el televisor conectado, ejecuta desde CMD:
+
+```bat
+powershell.exe -NoProfile -File ".\scripts\Medir-EAirPlay.ps1" -Serial "SERIAL"
+```
+
+El ensayo toma cinco muestras con EAirPlay activo, cinco tras deshabilitarlo y cinco tras volver al estado por defecto. Mantén la misma pantalla durante la medición. Si se interrumpe la restauración, recupera el enlace ADB y ejecuta `adb -s SERIAL shell pm default-state --user 0 com.ecloud.eairplay`. Comprueba `enabled=0` en `adb -s SERIAL shell dumpsys package com.ecloud.eairplay`.
+
+En la compilación probada, el proceso siguió ausente tras restaurar el ajuste. Si `adb -s SERIAL shell pidof com.ecloud.eairplay` devuelve vacío al terminar, inicia el servicio y verifica el proceso y el servicio activo.
+
+```bat
+adb -s SERIAL shell am startservice -a com.ecloud.intent.AirPlayService -n com.ecloud.eairplay/.AirPlayService
+adb -s SERIAL shell pidof com.ecloud.eairplay
+adb -s SERIAL shell dumpsys activity services com.ecloud.eairplay
+```

@@ -25,6 +25,10 @@ El primer experimento del launcher será abrirlo como app con el HOME de fábric
 
 ## Prueba de debloat
 
+El 9 de diciembre se ensayó únicamente EAirPlay, con autorización y cinco muestras por estado. Deshabilitarlo detuvo su proceso. La mediana de memoria disponible pasó de 313 540 a 313 000 KiB, una diferencia de 540 KiB dentro de la variabilidad de esta captura. La prueba no mostró una mejora de memoria disponible y no midió fluidez. Se restauró `enabled=0` y se inició `AirPlayService` porque el proceso no volvió automáticamente. ADB confirmó el proceso y el servicio, Home y las siete entradas registradas. La recepción desde un cliente AirPlay y las pruebas físicas siguen pendientes. [Muestras y reversión](evidencia/2026-12-09/eairplay.txt).
+
+ADB pasó a `offline` antes del ensayo. CMD recuperó el enlace y verificó la huella tres veces antes de medir. El tiempo de actividad durante la comprobación final fue coherente con la primera captura, por lo que la interrupción no coincidió con un reinicio del televisor. La causa de la pérdida del enlace sigue sin confirmar. [Registro del enlace](evidencia/2026-12-09/eairplay.txt).
+
 Elegir un paquete opcional tras identificar su función, estado, dependencias visibles y actividad de CPU o memoria. Preservar el launcher original y los componentes de entradas, TV, audio, red, ajustes, actualizaciones y del sistema durante las primeras pruebas.
 
 Medir antes y después de un solo cambio. Repetir el mismo recorrido con el control, a un intervalo fijo desde el arranque, con la misma entrada y red. Registrar `MemAvailable`, PSS y, cuando haya datos comparables, el percentil 95 y la proporción de frames lentos de `gfxinfo`. El volcado de la auditoría es acumulativo y sirve como referencia inicial.

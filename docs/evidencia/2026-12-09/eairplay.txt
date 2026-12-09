@@ -1,0 +1,47 @@
+Ensayo temporal de EAirPlay | 2026-12-09 | hora de Panamá
+Compilación RTK2843R, Android 11, usuario 0. Sesión ADB con permisos shell.
+
+Enlace ADB
+01:06:21. Auditoría inicial. Uptime 23903.19 s.
+Antes del ensayo, ADB pasó a offline. Un reintento devolvió device not found.
+01:13:25. CMD recuperó la conexión.
+01:13:32, 01:13:38 y 01:13:44. Estado device y huella coincidente.
+01:15. Verificación posterior. Uptime 24452.74 s. El arranque era el mismo.
+La causa de la interrupción queda pendiente.
+
+Mediciones realizadas con scripts/Medir-EAirPlay.ps1
+El script registró cinco muestras por bloque, separadas por aproximadamente 5 s.
+Se esperaron 8 s tras cada cambio de estado. No se reinició el equipo.
+
+Estado, muestra, MemAvailable (KiB), SwapUsed (KiB), PSS EAirPlay (KiB)
+A, 1, 317404, 270792, 7334
+A, 2, 313540, 267208, 10841
+A, 3, 313416, 266952, 10833
+A, 4, 313680, 266440, 10851
+A, 5, 312488, 265160, 10937
+B, 1, 313760, 264080, proceso ausente
+B, 2, 313648, 263568, proceso ausente
+B, 3, 307688, 276712, proceso ausente
+B, 4, 313000, 264440, proceso ausente
+B, 5, 312856, 263672, proceso ausente
+A2, 1, 311920, 265256, proceso ausente
+A2, 2, 308400, 259776, proceso ausente
+A2, 3, 307068, 259264, proceso ausente
+A2, 4, 310936, 259264, proceso ausente
+A2, 5, 311560, 259008, proceso ausente
+
+Medianas (KiB)
+A: 313540 disponibles, 266952 de swap usado, 10841 de PSS del proceso.
+B: 313000 disponibles, 264080 de swap usado.
+A2: 310936 disponibles, 259264 de swap usado.
+B detuvo el proceso, sin aumento de la mediana de memoria disponible.
+A2 representa el estado del paquete restaurado antes de reactivar el servicio.
+No se evaluó la fluidez ni la actividad de un cliente AirPlay.
+
+Restauración y verificación
+pm disable-user --user 0 com.ecloud.eairplay: disabled-user, enabled=3.
+pm default-state --user 0 com.ecloud.eairplay: default, enabled=0.
+Como el proceso seguía ausente, se ejecutó:
+am startservice -a com.ecloud.intent.AirPlayService -n com.ecloud.eairplay/.AirPlayService
+La consulta posterior confirmó PID, servicio activo, enabled=0 y estado ADB device.
+Whale seguía resolviendo HOME y el framework registró las siete entradas originales.
