@@ -1,0 +1,26 @@
+Televisor Hotline anterior | referencia revisada el 2026-12-09
+Fuente: Hotline_Research, auditoría del 2026-11-29 y capturas históricas.
+
+Diagnostics/2026-11-29/adb-estado.txt
+ro.build.fingerprint=SmartTV/Ateko/SmartTV:11/RTK2853R/eng.huangh.20230303.091932:userdebug/release-keys
+HOME=com.zeasn.whale.saas/com.zeasn.whale.open.launcher.technical.ui.WelComeActivity
+EAirPlay figuraba deshabilitado para el usuario 0 (enabled=3).
+
+APK/RCA_Launcher.apk
+aapt2 dump badging confirmó com.zeasn.whale.saas 1.0.22 (1002200).
+
+Diagnostics/2026-11-29/adb-hardware.txt
+SurfaceFlinger identifica ARM Mali-G31 y OpenGL ES 3.2.
+Esta lectura corrige la mención de Mali-470MP2 en las notas iniciales.
+
+Diagnostics/2026-11-29/adb-verificaciones.txt
+La consulta de servicios no mostró servicios activos de EAirPlay.
+La comparación controlada del rendimiento quedó pendiente.
+
+Inventario local reutilizable
+APK/ contiene siete APK originales. Framework/ contiene dos JAR.
+Overlays/ conserva 12 APK. Diagnostics/2026-11-29/ incluye manifiestos,
+firmas, tablas de recursos y descriptores DEX ya extraídos.
+
+La identificación del hardware, el firmware y los paquetes del TV nuevo
+requiere su propia captura ADB.

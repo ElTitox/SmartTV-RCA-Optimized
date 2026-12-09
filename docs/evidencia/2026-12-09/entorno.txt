@@ -1,0 +1,22 @@
+Entorno Windows | 2026-12-09 | hora de Panamá
+
+adb version
+Android Debug Bridge version 1.0.41
+Version 37.0.0-14910828
+
+scrcpy --version
+scrcpy 4.1
+
+Android SDK localizado en la laptop
+Plataformas android-35, android-36 y android-36.1
+Build Tools 35.0.0 y 36.1.0
+Platform Tools 37.0.0
+aapt2 2.20-14042983 verificado desde Build Tools 36.1.0
+JDK Temurin 17.0.18, Android Studio y Gradle 8.14 presentes
+JADX, APKTool y Ghidra sin ejecutable verificado en PATH
+
+adb devices -l
+List of devices attached
+
+La lista anterior se obtuvo en Windows tras el fallo de inicio del daemon
+dentro del sandbox. No había un dispositivo conectado en esa comprobación.

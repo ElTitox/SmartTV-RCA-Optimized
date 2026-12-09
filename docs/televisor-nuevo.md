@@ -2,7 +2,9 @@
 
 ## Estado inicial
 
-Identidad, compilación, conexión ADB y funciones físicas pendientes de confirmación. Esta sesión de Codex Cloud no tiene acceso a la PC ni a la red local del televisor. La primera captura se ejecuta desde una computadora con ADB autorizado y se comparte para el análisis. Cada entrada posterior registrará la fecha, la compilación, la evidencia de la prueba y su resultado.
+El 9 de diciembre de 2026 se verificaron ADB, scrcpy y las herramientas del SDK en la laptop Windows. Se abrió un CMD de supervisión y la lista de ADB estaba vacía en la primera comprobación. La identidad, compilación y funciones físicas del televisor nuevo siguen pendientes de la primera captura. [Evidencia del entorno](evidencia/2026-12-09/entorno.txt).
+
+La investigación anterior del Hotline está disponible en los archivos locales. Allí se verificaron Whale como HOME, una GPU Mali-G31 y EAirPlay deshabilitado para el usuario 0. Estos datos sirven para orientar las consultas en el equipo nuevo. La comparación empezará por el componente HOME y la huella del firmware. [Referencias históricas](evidencia/2026-12-09/referencia-hotline.txt).
 
 ## Pruebas iniciales
 
@@ -11,6 +13,8 @@ Identidad, compilación, conexión ADB y funciones físicas pendientes de confir
 3. **Launcher.** Abrir un launcher alternativo como app y comprobar D-pad, apertura de apps y Ajustes. Si el firmware ofrece selector de inicio, guardar el HOME actual y probar el selector con el launcher original habilitado. Verificar el botón Home desde otra app y desde HDMI, tras suspender y tras reiniciar. Restaurar el launcher original mediante el mismo selector y volver a verificar la resolución de `HOME`. Si el botón físico sigue abriendo el launcher original, conservar el nuevo como app mientras se investiga ese comportamiento.
 
 La primera versión del launcher se plantea como una app nativa e independiente con D-pad, favoritos locales y las apps que exponen `LAUNCHER` o `LEANBACK_LAUNCHER`. La integración HDMI depende de encontrar y probar una API o actividad que permita abrir las entradas desde una app común. Que una actividad abra desde ADB por sí sola no demuestra que una app pueda abrirla.
+
+El primer experimento del launcher será abrirlo como app con el HOME de fábrica seleccionado. Se parte de la pantalla de fábrica, se abre el launcher, se recorre con el D-pad, se abre una app y se vuelve con Home. El resultado esperado es recuperar la pantalla de fábrica con el botón físico y conservar acceso a Ajustes y a una fuente HDMI conocida. Registrar la actividad que aparece tras pulsar Home y cualquier diferencia entre el mando y el botón emulado.
 
 ## Prueba de debloat
 

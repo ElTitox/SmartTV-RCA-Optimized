@@ -6,13 +6,13 @@ Investigación del televisor nuevo para desarrollar un launcher ligero y medir q
 
 Desde la PC en la misma red, confirma la dirección IP en la pantalla del televisor nuevo y activa la opción de depuración que ofrezca el firmware. Si hay emparejamiento, usa `adb pair IP:PUERTO_DE_EMPAREJAMIENTO` y luego `adb connect IP:PUERTO_DE_CONEXION` con el puerto de conexión mostrado. Si el televisor ofrece ADB por red sin emparejamiento, usa `adb connect IP:PUERTO` con los datos de ese equipo. Acepta el aviso de depuración en la pantalla cuando aparezca.
 
-En PowerShell, desde el repositorio, sustituye `SERIAL` por el identificador exacto del televisor nuevo en estado `device`.
+En CMD, desde el repositorio, sustituye `SERIAL` por el identificador exacto del televisor nuevo en estado `device`.
 
-```powershell
+```bat
 adb devices -l
-.\scripts\Auditar-Tv.ps1 -Serial 'SERIAL'
+powershell.exe -NoProfile -File ".\scripts\Auditar-Tv.ps1" -Serial "SERIAL"
 ```
 
 El script crea `auditoria-tv-AAAAMMDD-HHMMSS.txt` en la carpeta actual. Recoge la identidad del firmware, el usuario activo, el launcher HOME, el inventario y una muestra inicial de rendimiento. Cada consulta usa `adb -s` con el identificador explícito. La auditoría usa los permisos actuales de ADB y deja intactos los paquetes, el HOME y los ajustes.
 
-El informe queda fuera de Git por defecto. Revisar sus nombres de paquetes y procesos antes de compartirlo. La bitácora recoge los hallazgos comprobados y sus resultados.
+Los informes completos quedan en la laptop. La bitácora enlaza la evidencia en TXT que se publica en `docs/evidencia/`, con los datos necesarios para reproducir cada hallazgo y sin direcciones, identificadores de depuración ni registros personales.
